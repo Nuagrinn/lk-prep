@@ -49,7 +49,7 @@ type Cache struct {
 	fastStore    map[string]*list.Element
 	orderedStore *list.List
 	now          func() time.Time
-	mu           *sync.RWMutex
+	mu           sync.RWMutex
 }
 
 // Правила:
@@ -72,29 +72,36 @@ type Cache struct {
 //
 
 func main() {
-	
+
 	current := time.Now()
 	cache := NewCache(10, func() time.Time {
 		return current
 	})
-	
-	cache.Set("a", "100", 20*time.Second)
-	current = current.Add(30 * time.Second)
-	v, ok := cache.Get("a")
-	fmt.Println(v, ok)
+
+	cache.Set("a", "100", 30*time.Second)
+	cache.Set("b", "11", 30*time.Second)
+	cache.Set("c", "99", 50*time.Second)
+	cache.Set("d", "77", 50*time.Second)
+	cache.Set("e", "44", 50*time.Second)
+	cache.Set("f", "88", 50*time.Second)
+	fmt.Printf("Len before time: %d\n", cache.Len())
+	fmt.Println(cache.GetFirst())
+	fmt.Println(cache.GetLast())
+	current = current.Add(35 * time.Second)
+	fmt.Printf("Len after time: %d\n", cache.Len())
 }
 
 func NewCache(capacity int, now func() time.Time) *Cache {
 	if capacity <= 0 || now == nil {
 		panic("invalid capacity or nil time")
 	}
-	
+
 	return &Cache{
 		capacity:     capacity,
 		fastStore:    make(map[string]*list.Element, capacity),
 		orderedStore: list.New(),
 		now:          now,
-		mu:           &sync.RWMutex{},
+		mu:           sync.RWMutex{},
 	}
 }
 
@@ -108,9 +115,11 @@ func NewCache(capacity int, now func() time.Time) *Cache {
 func (c *Cache) Set(key string, value string, ttl time.Duration) {
 	if ttl <= 0 {
 		c.Delete(key)
+		return
 	}
-	
+
 	c.mu.Lock()
+	defer c.mu.Unlock()
 	item := &Item{}
 	if v, ok := c.fastStore[key]; ok {
 		c.orderedStore.Remove(v)
@@ -129,11 +138,13 @@ func (c *Cache) Set(key string, value string, ttl time.Duration) {
 		e := c.orderedStore.PushBack(item)
 		c.fastStore[key] = e
 	}
-	c.mu.Unlock()
-	if c.Len() > c.orderedStore.Len() {
-		c.orderedStore.Remove(c.orderedStore.Front())
+
+	if c.orderedStore.Len() > c.capacity {
+		i := c.orderedStore.Remove(c.orderedStore.Front())
+		if it, ok := i.(*Item); ok {
+			delete(c.fastStore, it.key)
+		}
 	}
-	
 }
 
 /*
@@ -160,6 +171,30 @@ func (c *Cache) Get(key string) (string, bool) {
 	return "", false
 }
 
+func (c *Cache) GetLast() string {
+	c.mu.RLock()
+	defer c.mu.RUnlock()
+	e := c.orderedStore.Back()
+	if e != nil {
+		if item, ok := e.Value.(*Item); ok {
+			return item.value
+		}
+	}
+	return ""
+}
+
+func (c *Cache) GetFirst() string {
+	c.mu.RLock()
+	defer c.mu.RUnlock()
+	e := c.orderedStore.Front()
+	if e != nil {
+		if item, ok := e.Value.(*Item); ok {
+			return item.value
+		}
+	}
+	return ""
+}
+
 func (c *Cache) Delete(key string) {
 	c.mu.Lock()
 	defer c.mu.Unlock()
@@ -167,11 +202,27 @@ func (c *Cache) Delete(key string) {
 		delete(c.fastStore, key)
 		c.orderedStore.Remove(v)
 	}
-	
+
 }
 
 func (c *Cache) Len() int {
-	c.mu.RLock()
-	defer c.mu.RUnlock()
+	c.mu.Lock()
+	defer c.mu.Unlock()
+
+	for k, v := range c.fastStore {
+		if c.now().After(v.Value.(*Item).expiresAt) {
+			delete(c.fastStore, k)
+			c.orderedStore.Remove(v)
+		}
+	}
+
 	return len(c.fastStore)
 }
+
+/*
+Findings
+[P1] [lru_cache_ttl.go (line 141)](C:/Users/Vladislav/Desktop/lk-prep/live-coding/09-lru-cache-ttl/lru_cache_ttl.go:141): Set() не чистит expired-элементы перед eviction. Из-за этого можно удалить живой LRU, хотя в кеше уже есть истёкший элемент.
+Пример: capacity=2, a живой на front, b истёкший на back, добавляем c. Код удалит a, хотя правильнее удалить b или сначала подчистить expired. По условию capacity задаёт максимум живых элементов.
+
+[P2] [lru_cache_ttl.go (line 165)](C:/Users/Vladislav/Desktop/lk-prep/live-coding/09-lru-cache-ttl/lru_cache_ttl.go:165): проверка TTL через expiresAt.Before(c.now()) оставляет элемент живым ровно в момент expiresAt == now. Обычно TTL считается истёкшим при now >= expiresAt, то есть лучше !expiresAt.After(now).
+*/
