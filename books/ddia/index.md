@@ -15,6 +15,7 @@
 | DB10 | Chapter 3: Storage and Retrieval | Подсистемы хранения и извлечения данных: hash index, SSTable, LSM, B-tree, column storage | [review.md](03-storage-retrieval/review.md) | Готово |
 | DB13 | Chapter 4: Encoding and Evolution | Кодирование и эволюция: форматы данных, schema evolution и совместимость версий | [review.md](04-encoding-evolution/review.md) | Готово |
 | DB11 | Chapter 5: Replication | Репликация: leader/follower, lag, failover, multi-leader, quorum reads/writes | [review.md](05-replication/review.md) | Готово |
+| DB14 | Chapter 6: Partitioning | Партиционирование и шардирование: range/hash partitioning, hot spots, secondary indexes, rebalancing, routing | [review.md](06-partitioning/review.md) | Готово |
 
 ## Как пользоваться
 
