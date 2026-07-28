@@ -209,17 +209,19 @@ Follow the existing layout:
 - Идиомы и паттерны Go: `go-idioms/NN-topic-slug/guide.md`. Reference/pattern
   material ("how idiomatic Go does X and why"), not interview-topic prep -
   keep the row status `Планируется` per the note in "Status values" above.
-- Книги: `books/book-slug/index.md`. The `ROOT.md` row is a book-level
-  navigation topic, while chapter review materials are linked from the book
-  index table. Keep the book row `Планируется`; LearnKeeper reads supported
-  book index tables and turns their chapter rows into trainable topics.
+- Книги: `books/book-slug/index.md` and chapter materials such as
+  `books/book-slug/NN-chapter-slug/review.md`. The `ROOT.md` row is a
+  book-level navigation topic, while chapter review materials are linked from
+  the book index table. Keep the book row `Планируется`; LearnKeeper reads
+  supported book index tables and turns their chapter rows into trainable
+  topics.
 
 Supported book index shape:
 
 ```md
 | Topic id | Глава | Разбор | Материал | Статус |
 |---|---|---|---|---|
-| DB10 | Chapter 3: Storage and Retrieval | Подсистемы хранения и извлечения данных | [review.md](../../database/10-storage-retrieval/review.md) | Готово |
+| DB10 | Chapter 3: Storage and Retrieval | Подсистемы хранения и извлечения данных | [review.md](03-storage-retrieval/review.md) | Готово |
 ```
 
 Rules for book indexes:
