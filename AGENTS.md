@@ -81,6 +81,8 @@ Current prefixes:
 - `CS01`, `CS02`, ... for Компьютерные основы
 - `GI01`, `GI02`, ... for Идиомы и паттерны Go
 - `BK01`, `BK02`, ... for Книги
+- `DDIA01`, `DDIA02`, ... for Designing Data-Intensive Applications chapter
+  rows inside `books/ddia/index.md`
 
 When adding a topic, use the next id in the relevant section. Do not reuse ids for
 a different topic. Do not renumber old topics just to make the table prettier.
@@ -221,13 +223,15 @@ Supported book index shape:
 ```md
 | Topic id | Глава | Разбор | Материал | Статус |
 |---|---|---|---|---|
-| DB10 | Chapter 3: Storage and Retrieval | Подсистемы хранения и извлечения данных | [review.md](03-storage-retrieval/review.md) | Готово |
+| DDIA03 | Chapter 3: Storage and Retrieval | Подсистемы хранения и извлечения данных | [review.md](03-storage-retrieval/review.md) | Готово |
 ```
 
 Rules for book indexes:
 
-- `Topic id` is still the stable LearnKeeper topic id. Reuse the historical id
-  when moving an existing topic from `ROOT.md` into a book index.
+- `Topic id` is still the stable LearnKeeper topic id. For book-native chapter
+  rows, use a book-specific prefix such as `DDIA01`. Reuse a historical id when
+  moving an existing topic from `ROOT.md` into a book index unless the topic is
+  intentionally being reindexed into a new namespace.
 - `Разбор` is the title LearnKeeper shows in Telegram and stores in statistics.
 - `Материал` links to the actual review file, relative to the index file.
 - `Готово` chapter rows are trainable and can appear in reviews, quizzes,
