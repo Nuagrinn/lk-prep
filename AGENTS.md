@@ -66,6 +66,22 @@ Supported table formats:
 (no section currently uses this exact shape, but the parser supports it - a
 5th "Практика" column is optional)
 
+## Learning map identities
+
+Every catalog section has a permanent marker immediately after its heading:
+`<!-- lk:block-id=go-basics -->`. Preserve this ID when renaming or moving
+the section; use a new unique lowercase ASCII ID for a new section. Reference
+sections use `mode=reference` in the marker. Never recycle removed IDs.
+An intentionally empty catalog needs `<!-- lk:empty-catalog -->`; an empty
+linked index needs `<!-- lk:empty-index -->`. Invalid/missing sources retain
+the previous map snapshot instead of deleting history.
+
+Optional `learning-map.json` stores explicit topic aliases and lineage, and
+versioned assessment criteria. See the bot's `docs/learning-map.md` contract
+before changing it. Do not put personal attempts or cycle IDs into this public
+repository. Splitting/merging content must not copy successful attempts to the
+new topics. A changed criterion meaning requires a new version.
+
 ## Topic ids
 
 Keep stable ids. LearnKeeper stores these ids in SQLite and uses them to connect
