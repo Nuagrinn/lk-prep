@@ -147,17 +147,17 @@ Rules:
 
 ## Material writing style
 
-For new or intentionally revised study reviews, write a short recall outline:
-compact headings, concrete rules, boundaries, common traps, and only the small
-code examples needed to recall a distinction. The reader should be able to scan
-the page and reconstruct the topic. Avoid long introductions, repeated summaries,
-and multiple interview answers restating the same facts. Do not rewrite unrelated
-existing topics just to apply this style.
+Write readable, substantial explanations. Begin each subsection with its basic
+thesis, then explain the underlying model, reasoning, examples, and boundaries.
+Preserve the factual coverage when rewriting existing material. Do not impose a
+short-outline format, reduce explanations to slogans, or optimize for a line
+count. Remove redundant repetition without removing the explanation needed to
+understand a rule. Do not rewrite unrelated topics automatically.
 
 Keep optional deep dives in separate files. For B02, `review.md` is the applied
-recall outline; `base-go/02-maps/internals.md` remains a detailed reading reference
+explanation; `base-go/02-maps/internals.md` remains a detailed reading reference
 and must have `lk.assessment: false`. Do not copy its implementation details into
-the quiz outline or re-enable assessment without an explicit user request.
+the assessed review or re-enable assessment without an explicit user request.
 
 ## Material metadata contract
 
