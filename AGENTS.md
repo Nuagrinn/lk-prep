@@ -145,6 +145,20 @@ Rules:
   directory - if similar personal material comes up again, keep it out of
   this repo entirely (a private note, a different private repo, etc.).
 
+## Material writing style
+
+For new or intentionally revised study reviews, write a short recall outline:
+compact headings, concrete rules, boundaries, common traps, and only the small
+code examples needed to recall a distinction. The reader should be able to scan
+the page and reconstruct the topic. Avoid long introductions, repeated summaries,
+and multiple interview answers restating the same facts. Do not rewrite unrelated
+existing topics just to apply this style.
+
+Keep optional deep dives in separate files. For B02, `review.md` is the applied
+recall outline; `base-go/02-maps/internals.md` remains a detailed reading reference
+and must have `lk.assessment: false`. Do not copy its implementation details into
+the quiz outline or re-enable assessment without an explicit user request.
+
 ## Material metadata contract
 
 Study markdown files may start with a small LearnKeeper frontmatter block:
@@ -164,6 +178,14 @@ lk:
 
 Supported fields:
 
+- `lk.assessment` - boolean, defaults to `true`. Set `false` for optional reading
+  references that must not be sent to assessment agents (quizzes, open questions,
+  explanation checks, and learning cycles). This is enforced by LearnKeeper's
+  material loader, not merely a prompt instruction. Keep the file linked in the
+  catalog so "Читать материал" can still send it. A reference-only topic with no
+  remaining assessment sources cannot generate a new quiz. Existing saved
+  questions and historical results are not rewritten. Catalog fingerprints still
+  track all linked files, including reading references.
 - `lk.source_role` - how LearnKeeper should treat the document
   (`primary_source_artifact`, `official_reference`, `ai_reference`, `practice`,
   `interview_answer`, `error_log`, or another explicit role if LearnKeeper is

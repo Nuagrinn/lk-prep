@@ -56,7 +56,7 @@
 | # | Тема | Материал | Практика | Статус |
 |---|---|---|---|---|
 | B01 | Слайсы и массивы: len/cap, nil/empty, append, передача в функции | [review.md](base-go/01-slices/review.md) | [practice_output.go](base-go/01-slices/practice_output.go) | Готово |
-| B02 | Мапы: устройство, nil map, порядок обхода, конкурентный доступ, ключи | [internals.md](base-go/02-maps/internals.md), [review.md](base-go/02-maps/review.md) | [practice_task.go](base-go/02-maps/practice_task.go) | Готово |
+| B02 | Мапы: устройство, nil map, порядок обхода, конкурентный доступ, ключи | [review.md](base-go/02-maps/review.md), [internals.md — справочник для чтения](base-go/02-maps/internals.md) | [practice_task.go](base-go/02-maps/practice_task.go) | Готово |
 | B03 | Runtime Go: GMP, GOMAXPROCS, syscalls, scheduler | - | - | Планируется |
 | B04 | GC и аллокатор: heap/stack, escape analysis, pauses | - | - | Планируется |
 | B05 | Интерфейсы, nil interface, method set, duck typing | - | - | Планируется |
